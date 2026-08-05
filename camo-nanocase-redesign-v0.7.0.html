@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="version" content="0.7.0">
+<!--
+  CAMO Nano Case article template — DEMO v0.7.0  (2026-08-05)
+  Conforms to: CAMO Web Design Guidelines v1.4
+
+  v0.7.0  Scroll model reduced to three stages. Upward scrolling is no longer
+          intercepted: the page scrolls natively and the sidebar keeps its own
+          position, so the rail only ever moves when the pointer is over it.
+          This also removes a defect in the old stage 4 — an early
+          pageAtBottom() guard sat ahead of the up/down branch, so the rewind
+          fired on the first notch and then died as soon as the page left the
+          bottom. Wheel deltaMode is now normalised to pixels (line- and
+          page-based wheels previously advanced the handoff a few px a notch).
+  v0.6.0  Dropdown labels set to white-space:nowrap and panels sized to their
+          longest measured label (300 / 400px) — "Well-being" was breaking at
+          its hyphen and reading as truncated text.
+          Scroll model Stage 4 corrected: scrolling up over the article now
+          lifts page and sidebar together instead of rewinding the sidebar first.
+  v0.5.0  Typographic safety layer (Poppins glyph box measured at 1.400em);
+          three-stage scroll model; Communities removed from the nav.
+  v0.4.0  Contact button moved out of the nav list (specificity clash made it
+          a circle); nav right-alignment restored to the <nav> element.
+  v0.3.0  Global header made one sticky unit (nav + breadcrumb); hover/focus
+          dropdown menus; --header-h token drives every sticky offset.
+  v0.2.0  Typeface budget cut to three; table module restructured; TOC spine v2
+          with read-states and node-anchored thread; independent sidebar scroll.
+  v0.1.0  Initial redesign mockup.
+-->
+<title>Tapread: From R&amp;D Queue to Business Flow — Nano Case · HKU CAMO (Redesign Mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Mada:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f2744;          /* CAMO theme-0 */
+  --crimson:#a71836;      /* CAMO theme-3 */
+  --crimson-deep:#82132a; /* CAMO theme-4 */
+  --paper:#f8f8f8;        /* CAMO theme-1 */
+  --card:#ffffff;
+  --slate:#676e77;        /* CAMO theme-2 */
+  --mist:#dbdfe3;         /* CAMO theme-5 */
+  --tint:rgba(167,24,54,.06);
+  --serif:"Frank Ruhl Libre",Georgia,serif;
+  --body:"Mada",-apple-system,Segoe UI,sans-serif;
+  --ui:"Poppins",-apple-system,Segoe UI,sans-serif;
+  --radius:12px;
+  --header-h:118px;  /* nav + breadcrumb; re-measured by JS on load and resize */
+  --shadow:0 1px 2px rgba(15,39,68,.05),0 8px 24px rgba(15,39,68,.06);
+  --shadow-lift:0 2px 4px rgba(15,39,68,.06),0 16px 36px rgba(15,39,68,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+body{
+  font-family:var(--body);color:var(--ink);background:var(--paper);
+  font-size:17px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:rgba(167,24,54,.14)}
+a{color:var(--crimson);text-decoration:none}
+a:hover{color:var(--crimson-deep)}
+:focus-visible{outline:2px solid var(--crimson);outline-offset:3px;border-radius:4px}
+img{max-width:100%;display:block}
+
+/* ---------- typographic safety layer ----------
+   Measured: Poppins' glyph box is 1.400em tall (Mada / Frank Ruhl Libre: 1.110em).
+   Three tiers, derived from that number:
+   (a) Flex-centred controls — line-height:1 so the inherited 1.75 leading cannot
+       skew flex centring (it parked button text ~1.75px high). Their padding is
+       always >= 2.6px, which absorbs the symmetric glyph overflow.
+   (b) Micro-labels — 1.4 exactly: the glyph box equals the line box, so nothing
+       ever escapes the element, including inside overflow:hidden containers.
+   (c) Anything that can wrap — 1.5 minimum, for real separation between lines.  */
+.pdf-btn,.contact-btn,.cite-copy,.cs-btn,.series-marque,.topic-chip{line-height:1.4}
+.crumb-inner,.crumb-inner a,.crumb-inner span,.section-eyebrow,
+.table-label,.side-title,.meta-item,.case-card-date,
+.results-table th,.author-aff{line-height:1.45}
+.stat-label,.toc-num{line-height:1.55}
+
+/* ---------- global header: nav + breadcrumb travel as ONE sticky unit ---------- */
+.site-header{position:sticky;top:0;z-index:50;background:var(--card);box-shadow:0 1px 0 var(--mist),0 6px 18px rgba(15,39,68,.05)}
+.topbar{background:var(--card)}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:0 28px;height:72px;display:flex;align-items:center;gap:18px}
+.topbar-logo img{height:44px;width:auto}
+
+/* reading progress rides the header's lower edge */
+.progress-top{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--crimson);z-index:2;display:none}
+
+/* ---------- primary nav with dropdowns ---------- */
+.topbar-inner > nav{margin-left:auto}          /* the flex child is the <nav>, not the <ul> */
+.topnav{display:flex;gap:6px;align-items:center;list-style:none}
+.topnav > li{position:relative;flex-shrink:0}
+.topnav > li > a{display:flex;align-items:center;gap:6px;height:72px;padding:0 11px;white-space:nowrap;
+  font-family:var(--ui);font-size:13.5px;font-weight:500;color:var(--ink);letter-spacing:.01em}
+.topnav > li > a:hover{color:var(--crimson)}
+.topnav > li > a.is-here{color:var(--crimson);font-weight:600}
+/* active-section underline */
+.topnav > li > a.is-here::before{content:"";position:absolute;left:11px;right:11px;bottom:0;height:2px;background:var(--crimson);border-radius:2px}
+/* chevron on parents */
+.has-children > a::after{content:"";width:5px;height:5px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;
+  transform:rotate(45deg) translateY(-2px);opacity:.55;transition:transform .16s ease,opacity .16s ease}
+.has-children:hover > a::after,.has-children:focus-within > a::after{opacity:1;transform:rotate(225deg) translateY(-3px)}
+
+.dropdown{position:absolute;top:100%;left:-6px;min-width:300px;width:max-content;max-width:min(440px,90vw);background:var(--card);
+  border:1px solid var(--mist);border-radius:var(--radius);box-shadow:var(--shadow-lift);
+  padding:10px;list-style:none;opacity:0;visibility:hidden;transform:translateY(6px);
+  transition:opacity .16s ease,transform .16s ease,visibility .16s;z-index:3}
+.dropdown.align-right{left:auto;right:-6px}
+/* invisible bridge so a diagonal mouse path never drops the menu */
+.dropdown::before{content:"";position:absolute;top:-10px;left:0;right:0;height:10px}
+.has-children:hover > .dropdown,
+.has-children:focus-within > .dropdown{opacity:1;visibility:visible;transform:translateY(0)}
+.dropdown a{display:block;padding:9px 13px;border-radius:8px;font-family:var(--ui);font-size:13px;
+  font-weight:500;color:var(--ink);line-height:1.55;white-space:nowrap;
+  transition:background .13s ease,color .13s ease}
+.dropdown a:hover{background:var(--tint);color:var(--crimson)}
+.dropdown a.is-here{color:var(--crimson);font-weight:600;background:var(--tint)}
+.dropdown .ext::after{content:"↗";font-size:10px;margin-left:6px;opacity:.5;vertical-align:1px}
+.dropdown .divider{height:1px;background:var(--mist);margin:8px 6px}
+
+.contact-btn{display:inline-flex;align-items:center;flex-shrink:0;height:38px;padding:0 20px;
+  background:var(--crimson);color:#fff;border-radius:999px;white-space:nowrap;
+  font-family:var(--ui);font-size:13px;font-weight:600;transition:background .15s ease}
+.contact-btn:hover{background:var(--crimson-deep);color:#fff}
+
+/* ---------- breadcrumb band ---------- */
+.crumb-band{background:var(--card);border-top:1px solid var(--mist)}
+.crumb-inner{max-width:1180px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:10px;
+  font-family:var(--ui);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--slate)}
+.crumb-inner a{color:var(--slate);font-weight:500}
+.crumb-inner a:hover{color:var(--crimson)}
+.crumb-inner .sep{color:var(--mist)}
+.crumb-inner .here{color:var(--crimson);font-weight:600}
+
+/* ---------- layout shell ---------- */
+.shell{max-width:1180px;margin:0 auto;padding:48px 28px 72px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:60px;align-items:start}
+
+/* ---------- hero ---------- */
+.series-row{display:flex;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+.series-marque{font-family:var(--ui);font-weight:700;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--card);
+  background:var(--ink);padding:7px 14px;border-radius:6px}
+.topic-chip{font-family:var(--ui);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--crimson);background:var(--tint);border:1px solid rgba(167,24,54,.18);padding:6px 14px;border-radius:999px}
+h1.case-title{font-family:var(--serif);font-weight:700;font-size:clamp(32px,4.2vw,46px);line-height:1.16;letter-spacing:-.01em;margin-bottom:18px}
+.case-dek{font-size:19px;line-height:1.65;color:var(--slate);max-width:64ch;margin-bottom:26px}
+.meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:18px 0;border-top:1px solid var(--mist);border-bottom:1px solid var(--mist);margin-bottom:34px}
+.meta-authors{font-size:15px;color:var(--ink)}
+.meta-authors a{color:var(--ink);font-weight:600;border-bottom:1px solid var(--mist)}
+.meta-authors a:hover{color:var(--crimson);border-color:var(--crimson)}
+.meta-dot{color:var(--mist)}
+.meta-item{font-family:var(--ui);font-size:12.5px;color:var(--slate);letter-spacing:.02em}
+.pdf-btn{margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:var(--crimson);color:#fff;
+  font-family:var(--ui);font-size:13px;font-weight:600;padding:10px 20px;border-radius:999px;transition:background .15s ease,transform .15s ease}
+.pdf-btn:hover{background:var(--crimson-deep);color:#fff;transform:translateY(-1px)}
+.pdf-btn svg{width:15px;height:15px}
+.hero-figure{margin-bottom:48px}
+.hero-figure img{width:100%;border-radius:var(--radius);box-shadow:var(--shadow)}
+.hero-figure figcaption{font-family:var(--ui);font-size:12.5px;color:var(--slate);margin-top:12px}
+
+/* ---------- article ---------- */
+.article{max-width:720px}
+.section{margin-bottom:52px;scroll-margin-top:calc(var(--header-h) + 24px)}
+.section-eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--ui);font-size:11.5px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--crimson);margin-bottom:10px}
+.section-eyebrow::before{content:"";width:26px;height:2px;background:var(--crimson);border-radius:2px}
+.section h2{font-family:var(--serif);font-weight:700;font-size:28px;line-height:1.25;margin-bottom:18px}
+.section p{margin-bottom:18px;color:#2b3a4e}
+.section p:last-child{margin-bottom:0}
+
+/* stat band */
+.stat-band{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--mist);
+  border:1px solid var(--mist);border-radius:var(--radius);overflow:hidden;margin:30px 0;box-shadow:var(--shadow)}
+.stat{background:var(--card);padding:22px 22px 20px}
+.stat-label{font-family:var(--ui);font-size:11px;font-weight:600;letter-spacing:.10em;text-transform:uppercase;color:var(--slate);margin-bottom:10px}
+.stat-value{font-family:var(--serif);font-weight:700;font-size:24px;line-height:1.2;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.stat-was{color:var(--slate);font-size:17px;font-weight:500;text-decoration:line-through;text-decoration-color:rgba(103,110,119,.5)}
+.stat-arrow{color:var(--crimson);font-size:16px}
+.stat-now{color:var(--crimson)}
+.stat-note{font-family:var(--ui);font-size:11.5px;color:var(--slate);margin-top:7px}
+
+/* results table — label sits OUTSIDE the clipped card so the radius never cuts text */
+.table-figure{margin:26px 0}
+.table-label{font-family:var(--ui);font-size:11.5px;font-weight:600;letter-spacing:.10em;text-transform:uppercase;color:var(--slate);margin-bottom:10px}
+.table-card{background:var(--card);border:1px solid var(--mist);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.results-table{width:100%;border-collapse:collapse;font-size:15.5px}
+.results-table th{background:var(--ink);color:#fff;font-family:var(--ui);font-weight:600;font-size:12.5px;
+  letter-spacing:.04em;text-align:left;padding:13px 18px}
+.results-table td{padding:13px 18px;border-top:1px solid var(--mist);background:var(--card);vertical-align:top}
+.results-table td.after{color:var(--crimson);font-weight:600}
+.results-table tr:hover td{background:#fbfbfc}
+
+/* pull quote */
+.pull-quote{position:relative;margin:36px 0;padding:8px 0 8px 34px}
+.pull-quote::before{content:"“";position:absolute;left:-6px;top:-18px;font-family:var(--serif);
+  font-size:84px;line-height:1;color:var(--crimson);opacity:.85}
+.pull-quote p{font-family:var(--serif);font-size:22px;line-height:1.5;font-weight:500;color:var(--ink);font-style:italic;margin:0}
+
+/* license + continue strip */
+.license-note{font-family:var(--ui);font-size:12.5px;color:var(--slate);border-top:1px solid var(--mist);padding-top:20px;margin-top:8px}
+.continue-strip{margin-top:44px;background:var(--ink);border-radius:var(--radius);padding:30px 34px;
+  display:flex;align-items:center;gap:24px;flex-wrap:wrap;box-shadow:var(--shadow)}
+.continue-strip .cs-text{color:#fff;flex:1;min-width:240px}
+.continue-strip .cs-text strong{font-family:var(--serif);font-size:20px;font-weight:700;display:block;margin-bottom:4px}
+.continue-strip .cs-text span{font-family:var(--ui);font-size:13px;color:rgba(255,255,255,.75)}
+.cs-actions{display:flex;gap:12px;flex-wrap:wrap}
+.cs-btn{font-family:var(--ui);font-size:13px;font-weight:600;padding:10px 20px;border-radius:999px;transition:transform .15s ease}
+.cs-btn.primary{background:var(--crimson);color:#fff}
+.cs-btn.primary:hover{background:var(--crimson-deep);color:#fff;transform:translateY(-1px)}
+.cs-btn.ghost{color:#fff;border:1px solid rgba(255,255,255,.4)}
+.cs-btn.ghost:hover{border-color:#fff;color:#fff;transform:translateY(-1px)}
+
+/* ---------- sidebar ---------- */
+.sidebar{position:sticky;top:calc(var(--header-h) + 22px);display:flex;flex-direction:column;gap:22px;
+  max-height:calc(100vh - var(--header-h) - 42px);overflow-y:auto;overscroll-behavior:contain;
+  padding:2px 8px 8px 2px;scrollbar-width:thin;scrollbar-color:var(--mist) transparent}
+.sidebar > .side-card{flex-shrink:0}
+.sidebar::-webkit-scrollbar{width:6px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--mist);border-radius:999px}
+.sidebar::-webkit-scrollbar-track{background:transparent}
+.side-card{background:var(--card);border:1px solid var(--mist);border-radius:var(--radius);padding:22px 22px 20px;box-shadow:var(--shadow)}
+.side-title{font-family:var(--ui);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:16px}
+
+/* TOC spine — signature element */
+.toc{position:relative;padding-left:26px}
+.toc-track{position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--mist);border-radius:2px}
+.toc-thread{position:absolute;left:8px;top:8px;width:2px;height:0;background:var(--crimson);border-radius:2px;transition:height .12s linear}
+.toc-item{position:relative;display:flex;gap:12px;align-items:baseline;padding:7px 0}
+.toc-item::before{content:"";position:absolute;left:-22px;top:14px;width:8px;height:8px;border-radius:50%;
+  background:var(--card);border:2px solid var(--mist);transition:border-color .15s ease,background .15s ease}
+.toc-num{font-family:var(--ui);font-size:11px;font-weight:600;color:var(--slate);letter-spacing:.04em;min-width:20px}
+.toc-item a{font-family:var(--ui);font-size:13.5px;font-weight:500;color:var(--slate);line-height:1.5;transition:color .15s ease}
+.toc-item a:hover{color:var(--crimson)}
+.toc-item.is-active::before{border-color:var(--crimson);background:var(--crimson)}
+.toc-item.is-active .toc-num{color:var(--crimson)}
+.toc-item.is-active a{color:var(--crimson);font-weight:600}
+.toc-item.is-active::before{box-shadow:0 0 0 3px rgba(167,24,54,.15)}
+.toc-item.is-done::before{border-color:var(--crimson);background:var(--crimson)}
+.toc-item.is-done .toc-num{color:var(--crimson)}
+
+/* citation */
+.cite-text{font-family:var(--body);font-size:13.5px;line-height:1.65;color:#2b3a4e;background:var(--paper);
+  border:1px solid var(--mist);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.cite-copy{display:inline-flex;align-items:center;gap:7px;font-family:var(--ui);font-size:12.5px;font-weight:600;
+  color:var(--crimson);background:var(--tint);border:1px solid rgba(167,24,54,.20);padding:8px 16px;border-radius:999px;cursor:pointer;transition:background .15s ease}
+.cite-copy:hover{background:rgba(167,24,54,.10)}
+.cite-copy svg{width:13px;height:13px}
+
+/* authors */
+.author-row{display:flex;align-items:center;gap:13px;padding:9px 0}
+.author-row + .author-row{border-top:1px solid var(--paper)}
+.author-avatar{width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;
+  font-family:var(--serif);font-weight:700;font-size:14.5px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.author-row:nth-child(even) .author-avatar{background:var(--crimson)}
+.author-name{font-family:var(--ui);font-size:14px;font-weight:600;color:var(--ink);line-height:1.5}
+.author-name:hover{color:var(--crimson)}
+.author-aff{font-family:var(--ui);font-size:11.5px;color:var(--slate);line-height:1.45}
+
+/* more cases */
+.case-card{display:flex;gap:14px;padding:11px 0;align-items:flex-start;border-radius:8px}
+.case-card + .case-card{border-top:1px solid var(--paper)}
+.case-card img{width:92px;height:52px;object-fit:cover;border-radius:7px;flex-shrink:0;box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease}
+.case-card:hover img{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+.case-card-date{font-family:var(--ui);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);margin-bottom:3px}
+.case-card-title{font-family:var(--ui);font-size:13px;font-weight:600;color:var(--ink);line-height:1.5}
+.case-card:hover .case-card-title{color:var(--crimson)}
+.side-more{display:inline-block;margin-top:14px;font-family:var(--ui);font-size:12.5px;font-weight:600;color:var(--crimson)}
+.side-more:hover{color:var(--crimson-deep)}
+
+/* ---------- footer ---------- */
+.footer{background:var(--ink);margin-top:24px}
+.footer-inner{max-width:1180px;margin:0 auto;padding:34px 28px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+  font-family:var(--ui);font-size:12.5px;color:rgba(255,255,255,.7)}
+.footer-inner img{height:36px;width:auto;filter:brightness(0) invert(1);opacity:.9}
+.footer-inner .flinks{margin-left:auto;display:flex;gap:22px}
+.footer-inner a{color:rgba(255,255,255,.8)}
+.footer-inner a:hover{color:#fff}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .shell{grid-template-columns:1fr;gap:44px;padding-top:36px}
+  .sidebar{position:static;max-height:none;overflow:visible;padding:0}
+  .progress-top{display:block}
+  .topbar-inner > nav{display:none}
+  .topbar-inner{height:64px}
+  .crumb-inner{padding:11px 28px}
+  .pdf-btn{margin-left:0}
+  .stat-band{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="topbar-logo" href="https://camo.hku.hk/" aria-label="HKU CAMO home">
+        <img src="https://camo.hku.hk/wp-content/uploads/2025/10/CAMO-logo-v3-02.png" alt="HKU Centre for AI, Management and Organization">
+      </a>
+      <nav aria-label="Primary">
+        <ul class="topnav">
+          <li><a href="https://camo.hku.hk/">Home</a></li>
+
+          <li class="has-children">
+            <a href="https://camo.hku.hk/about-us/" aria-haspopup="true" aria-expanded="false">About Us</a>
+            <ul class="dropdown">
+              <li><a href="https://camo.hku.hk/people/">People</a></li>
+              <li><a href="https://camo.hku.hk/contact/">Contact</a></li>
+            </ul>
+          </li>
+
+          <li class="has-children">
+            <a class="is-here" href="https://camo.hku.hk/resources/" aria-haspopup="true" aria-expanded="false">Resources</a>
+            <ul class="dropdown">
+              <li><a class="is-here" href="https://camo.hku.hk/nano-case/">Nano Case</a></li>
+              <li><a href="https://camo.hku.hk/research-working-paper/">Research Reports &amp; Working Papers</a></li>
+              <li><a href="https://camo.hku.hk/insights2/">Insights</a></li>
+              <li><a href="https://camo.hku.hk/MS-Paper/">AI &amp; Organizations Papers</a></li>
+              <li class="divider" role="presentation"></li>
+              <li><a class="ext" href="https://hku.au1.qualtrics.com/jfe/form/SV_aaYi7bO0MutfrPU" target="_blank" rel="noopener">Submit my working paper</a></li>
+            </ul>
+          </li>
+
+          <li class="has-children">
+            <a href="https://camo.hku.hk/research-labs/" aria-haspopup="true" aria-expanded="false">Research Labs</a>
+            <ul class="dropdown" style="min-width:400px">
+              <li><a href="https://camo.hku.hk/research-labs/research-labs-deloitte-hku-lab-for-organizational-transformation/">Deloitte-HKU Lab for Organizational Transformation</a></li>
+              <li><a href="https://camo.hku.hk/research-labs/research-labs-lab-for-ai-agents-in-business-and-economics/">Lab for AI-Agents in Business and Economics</a></li>
+              <li><a href="https://camo.hku.hk/research-labs/research-labs-ai-implementation-lab/">AI Implementation Lab</a></li>
+              <li><a href="https://camo.hku.hk/research-labs/research-labs-lab-for-the-future-of-work-and-well-being/">Lab for the Future of Work and Well-being</a></li>
+              <li><a href="https://camo.hku.hk/research-labs/research-labs-the-human-artificial-intelligence-lab/">The Human-Artificial Intelligence Lab</a></li>
+            </ul>
+          </li>
+
+          <li><a href="https://camo.hku.hk/events/">Events</a></li>
+          <li><a href="https://camo.hku.hk/media/">Media</a></li>
+
+        </ul>
+      </nav>
+
+      <a class="contact-btn" href="https://camo.hku.hk/contact/">Contact</a>
+    </div>
+  </div>
+
+  <div class="crumb-band">
+    <div class="crumb-inner">
+      <nav aria-label="Breadcrumb" style="display:contents">
+        <a href="https://camo.hku.hk/resources/">Resources</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="https://camo.hku.hk/nano-case/">Nano Case</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span class="here" aria-current="page">Tapread</span>
+      </nav>
+    </div>
+  </div>
+
+  <div class="progress-top" id="progressTop"></div>
+</header>
+
+<div class="shell">
+
+  <!-- ==================== MAIN COLUMN ==================== -->
+  <main>
+    <div class="series-row">
+      <span class="series-marque">NANO&nbsp;CASE</span>
+      <span class="topic-chip">Workflow Redesign</span>
+    </div>
+
+    <h1 class="case-title">Tapread: From R&amp;D Queue to Business Flow</h1>
+
+    <p class="case-dek">How an overseas web-literature platform used AI to turn a single R&amp;D queue into a three-route portfolio — and quadrupled monthly output without adding headcount.</p>
+
+    <div class="meta-row">
+      <span class="meta-authors">
+        <a href="https://camo.hku.hk/author/jie-gong/">Jie Gong</a>,
+        <a href="https://camo.hku.hk/author/jin-li/">Jin Li</a>,
+        <a href="https://camo.hku.hk/author/aofei-chen/">Aofei Chen</a> &amp;
+        <a href="https://camo.hku.hk/author/kui-wang/">Kui Wang</a>
+      </span>
+      <span class="meta-dot">·</span>
+      <span class="meta-item">25 June 2026</span>
+      <span class="meta-dot">·</span>
+      <span class="meta-item">7 min read</span>
+      <a class="pdf-btn" href="https://camo.hku.hk/wp-content/uploads/2026/06/2026-06-24_Tapread_Updated.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download PDF
+      </a>
+    </div>
+
+    <figure class="hero-figure">
+      <img src="https://camo.hku.hk/wp-content/uploads/2026/06/Tapread_Profile-1024x572.png" alt="Tapread case profile: from R&amp;D queue to business flow">
+      <figcaption>Tapread sorted technical requests into three delivery routes by risk, replacing the single first-in-first-out queue.</figcaption>
+    </figure>
+
+    <article class="article">
+
+      <section class="section" id="s1">
+        <div class="section-eyebrow">Section 01</div>
+        <h2>Executive Summary</h2>
+        <p>Many fast-moving companies have faced a common challenge: every request, no matter how large or small, is submitted to a single queue and processed one after the other. Although the funnel helps maintain order, it slows down the team. Tapread's overseas technology team employed AI to recast this as a portfolio problem. It categorized requests by risk and gave each type its own delivery path. Product and operations personnel used AI to develop small, low-risk tools; engineers worked with AI to implement mid-sized projects across technical stacks; and core systems stayed on the full engineering process, kept off the lighter paths. Monthly output increased from 5–8 items to 20–25 without increasing manpower.</p>
+      </section>
+
+      <section class="section" id="s2">
+        <div class="section-eyebrow">Section 02</div>
+        <h2>Background</h2>
+        <p>Qimao is one of China's largest digital reading companies, best known for its free novel app with a large user base across China. Tapread is its overseas web literature platform, connecting readers in many countries with web novels and their authors. Operating across many markets makes the work less predictable than a settled home market: what performs well in one country can do poorly in the next, advertising channels change frequently, and reader preferences vary across regions.</p>
+        <p>Keeping pace with these markets means constant operational change, such as new creatives, channels, and landing pages, and that work generates a steady stream of technical requests. The requests range widely in size, from full product features down to a quick script that pulls and cleans operational data, a configuration tool, an internal dashboard, or an ad-testing tool.</p>
+      </section>
+
+      <section class="section" id="s3">
+        <div class="section-eyebrow">Section 03</div>
+        <h2>The Bottleneck</h2>
+        <p>Traditionally, every technical request followed the same fixed, serial process. A business team initiated a request, a product manager wrote it up as requirements, R&amp;D fit it into a schedule and developed it, QA tested it, and operations put it to use. This sequence kept things orderly, but it was slow.</p>
+        <p>One reason was capacity: R&amp;D headcount was fixed, but the number of requests increased rapidly, leading to a long queueing time for even small requests. In an advertising-driven business, the wait can be very costly: a tool delivered after the campaign window had closed is worth little.</p>
+        <p>Information was also lost during the process. As a request moved down the line it was rewritten at each step. A question such as "Can we build dozens of ad variations at once?" had to be translated into product language, then technical language, and finally into a testable logic statement. Each handoff preserved structure, but the urgency and context were sacrificed.</p>
+        <p>The fundamental issue was uniformity: the process treated a change in a core user-asset system the same as a throwaway internal script. Both were placed into the same queue and waited the same way, so a one-day project could take two or three weeks, mostly because of waiting. Essentially, this created a sorting question: which project requires the entire R&amp;D process, and which just needs fast validation?</p>
+      </section>
+
+      <section class="section" id="s4">
+        <div class="section-eyebrow">Section 04</div>
+        <h2>The Intervention</h2>
+        <p>In October 2025, Tapread ran a pilot within its overseas business technology team consisting of nine R&amp;D members, three product managers, six operations and advertising colleagues, and two QA members. The pilot stayed away from high-risk systems and began with low-risk, high-frequency work such as internal dashboards, tools to set up and test advertising campaigns, and small scripts for pulling and cleaning operational data.</p>
+        <p>The team applied three types of AI tools to perform different functions. First were general coding assistants such as Cursor and Codex, which helped engineers to code, debug, and refactor code, as well as navigate parts of the system they did not normally work in. With these tools, a single engineer could work cross-stack, handling the frontend, backend, and data side of a task that previously required a specialist in each.</p>
+        <p>Second were general chat assistants such as ChatGPT and Claude, which are widely used across the team. Business, product, and engineering members used them to decompose a request into parts, discuss the approach, write interface documentation, generate test cases, and review what went wrong when an incident occurred. The chain of translation between them grew shorter because everyone could work from the same plain-language description.</p>
+        <p>Third were tools that Tapread built for itself. The team provided the knowledge base and project context to the AI tools, so they understood the company's specific systems and content, and then put them to work on tasks that only a web-literature platform has: translating stories for new markets, checking content quality at scale, sorting reader comments and complaints, and analyzing advertising material.</p>
+        <p>Together, these tools changed who could supply technical work. To take advantage of this extra capability, Tapread sorted requests into three routes by risk. Low-risk work was delegated to product and operations teams. Middle-risk tasks were assigned to individual engineers. High-risk requests such as core transactions, recommendation algorithms, user assets, and payment links remained on the traditional R&amp;D route. In this way, Tapread managed its technical work as a portfolio of three routes rather than a single queue.</p>
+      </section>
+
+      <section class="section" id="s5">
+        <div class="section-eyebrow">Section 05</div>
+        <h2>Results</h2>
+        <p>With this new model, small and mid-size work was delivered much faster. Small tools that used to take three to five days now could be done within a day. Mid-sized work that took weeks now takes days. Counting all types of requests that entered the R&amp;D queue, monthly throughput increased from 5–8 to 20–25, yet the number of R&amp;D staff remains nine.</p>
+
+        <div class="stat-band" role="group" aria-label="Key results at a glance">
+          <div class="stat">
+            <div class="stat-label">Monthly throughput</div>
+            <div class="stat-value"><span class="stat-was">5–8</span><span class="stat-arrow">→</span><span class="stat-now">20–25</span></div>
+            <div class="stat-note">items delivered per month</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Small tools</div>
+            <div class="stat-value"><span class="stat-was">3–5 days</span><span class="stat-arrow">→</span><span class="stat-now">&lt; 1 day</span></div>
+            <div class="stat-note">time to delivery</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">R&amp;D headcount</div>
+            <div class="stat-value"><span class="stat-now">9</span></div>
+            <div class="stat-note">unchanged throughout the pilot</div>
+          </div>
+        </div>
+
+        <figure class="table-figure">
+          <figcaption class="table-label" id="results-caption">Before and after the reform</figcaption>
+          <div class="table-card">
+            <table class="results-table" aria-labelledby="results-caption">
+          <thead>
+            <tr><th scope="col">Measure</th><th scope="col">Before reform</th><th scope="col">After reform</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Small tools and simple configuration</td><td>3–5 days</td><td class="after">Within a day</td></tr>
+            <tr><td>Medium-complexity business needs</td><td>1–2 weeks</td><td class="after">1–3 days</td></tr>
+            <tr><td>Monthly demand throughput</td><td>5–8 items</td><td class="after">20–25 items</td></tr>
+            <tr><td>R&amp;D headcount</td><td>9</td><td class="after">9</td></tr>
+            <tr><td>Tools built by operations / product</td><td>~ 0</td><td class="after">4</td></tr>
+            <tr><td>Production incidents</td><td>0</td><td class="after">0</td></tr>
+          </tbody>
+            </table>
+          </div>
+        </figure>
+
+        <p>Advertising demonstrates the changes concretely. In the past, a tool to build ads in bulk would have spent so long in the R&amp;D queue that the campaign window would close before it shipped, so the work stayed manual. After the change, operations and R&amp;D built the tool directly and shipped a gray version in three days, well inside the campaign window. The team could now create ads in batches, test many combinations at once, and adjust budget and creatives while a campaign was still live.</p>
+        <p>The speed of the new system also brought some risk, and the team encountered it once. In one fast launch, an overlooked dependency took a tool down briefly. Because a gray release and rollback procedure were already in place, the team reverted within five minutes and no customer noticed the impact. Tapread turned this incident into a rule: when a task involves several modules, core dependencies, or a large portion of the system, the team now maps the module relationships, interface dependencies, rollback plan, and validation checklist before it goes live.</p>
+      </section>
+
+      <section class="section" id="s6">
+        <div class="section-eyebrow">Section 06</div>
+        <h2>Takeaway</h2>
+        <p>Tapread changed who can do the technical work. Before, only R&amp;D could, so all requests, whether a change to a core system or a throwaway internal script, waited in the same queue. Now, work is sorted by risk: product and operations build small, low-risk tools with AI, one engineer does mid-size work across the stack, and high-risk systems go through the full process.</p>
+
+        <blockquote class="pull-quote">
+          <p>AI enables the business to distinguish between the work that needs a careful process and the work that only needs to be fast and safe.</p>
+        </blockquote>
+
+        <p>For a company that moves quickly, that distinction is more important than speed alone. Some work must be done right, even if that takes time. Other work must be done before the window of opportunity expires. What mattered was that Tapread stopped putting both through the same process.</p>
+      </section>
+
+      <p class="license-note">All Nano Case materials may be used for non-commercial purposes with proper citation. Commercial use requires prior permission from CAMO.</p>
+
+      <div class="continue-strip">
+        <div class="cs-text">
+          <strong>Keep exploring the series</strong>
+          <span>Evidence-based cases on how AI is reshaping organizations across Asia.</span>
+        </div>
+        <div class="cs-actions">
+          <a class="cs-btn primary" href="https://camo.hku.hk/nano-case/">All Nano Cases</a>
+          <a class="cs-btn ghost" href="https://camo.hku.hk/about-us/">About CAMO</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- ==================== SIDEBAR ==================== -->
+  <aside class="sidebar" aria-label="Case navigation and details">
+
+    <div class="side-card">
+      <div class="side-title">On this page</div>
+      <nav class="toc" aria-label="Table of contents">
+        <div class="toc-track" aria-hidden="true"></div>
+        <div class="toc-thread" id="tocThread" aria-hidden="true"></div>
+        <div class="toc-item" data-target="s1"><span class="toc-num">01</span><a href="#s1">Executive Summary</a></div>
+        <div class="toc-item" data-target="s2"><span class="toc-num">02</span><a href="#s2">Background</a></div>
+        <div class="toc-item" data-target="s3"><span class="toc-num">03</span><a href="#s3">The Bottleneck</a></div>
+        <div class="toc-item" data-target="s4"><span class="toc-num">04</span><a href="#s4">The Intervention</a></div>
+        <div class="toc-item" data-target="s5"><span class="toc-num">05</span><a href="#s5">Results</a></div>
+        <div class="toc-item" data-target="s6"><span class="toc-num">06</span><a href="#s6">Takeaway</a></div>
+      </nav>
+    </div>
+
+    <div class="side-card">
+      <div class="side-title">Cite this case</div>
+      <p class="cite-text" id="citeText">Gong, J., Li, J., Chen, A., &amp; Wang, K. (2026). <em>Tapread: From R&amp;D queue to business flow.</em> HKU CAMO Nano Case Series.</p>
+      <button class="cite-copy" id="citeCopy" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span id="citeCopyLabel">Copy citation</span>
+      </button>
+    </div>
+
+    <div class="side-card">
+      <div class="side-title">Authors</div>
+      <div class="author-row">
+        <span class="author-avatar" aria-hidden="true">JG</span>
+        <div><a class="author-name" href="https://camo.hku.hk/author/jie-gong/">Jie Gong</a><div class="author-aff">HKU CAMO</div></div>
+      </div>
+      <div class="author-row">
+        <span class="author-avatar" aria-hidden="true">JL</span>
+        <div><a class="author-name" href="https://camo.hku.hk/author/jin-li/">Jin Li</a><div class="author-aff">HKU CAMO</div></div>
+      </div>
+      <div class="author-row">
+        <span class="author-avatar" aria-hidden="true">AC</span>
+        <div><a class="author-name" href="https://camo.hku.hk/author/aofei-chen/">Aofei Chen</a><div class="author-aff">HKU CAMO</div></div>
+      </div>
+      <div class="author-row">
+        <span class="author-avatar" aria-hidden="true">KW</span>
+        <div><a class="author-name" href="https://camo.hku.hk/author/kui-wang/">Kui Wang</a><div class="author-aff">HKU CAMO</div></div>
+      </div>
+    </div>
+
+    <div class="side-card">
+      <div class="side-title">More Nano Cases</div>
+      <a class="case-card" href="https://camo.hku.hk/nanocase-ikang/">
+        <img src="https://camo.hku.hk/wp-content/uploads/2026/06/iKang_Profile-1-1024x572.png" alt="" loading="lazy">
+        <div>
+          <div class="case-card-date">3 June 2026</div>
+          <div class="case-card-title">AI Didn't Replace the Radiologist. It Replaced the Junior One</div>
+        </div>
+      </a>
+      <a class="case-card" href="https://camo.hku.hk/nanocase-impalaservices/">
+        <img src="https://camo.hku.hk/wp-content/uploads/2026/06/Impala-1024x572.png" alt="" loading="lazy">
+        <div>
+          <div class="case-card-date">29 May 2026</div>
+          <div class="case-card-title">From Content Creation to Content Management at Impala Services</div>
+        </div>
+      </a>
+      <a class="case-card" href="https://camo.hku.hk/nanocase-scalingexpertknowledgewithaiatcimc/">
+        <img src="https://camo.hku.hk/wp-content/uploads/2026/03/CIMC_Profile_1-1-1024x572.png" alt="" loading="lazy">
+        <div>
+          <div class="case-card-date">31 March 2026</div>
+          <div class="case-card-title">Scaling Expert Knowledge with AI at CIMC</div>
+        </div>
+      </a>
+      <a class="side-more" href="https://camo.hku.hk/nano-case/">Browse the full series →</a>
+    </div>
+
+  </aside>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <img src="https://camo.hku.hk/wp-content/uploads/2025/10/CAMO-logo-v3-02.png" alt="HKU CAMO">
+    <span>© HKU Centre for AI, Management and Organization 2026 · template demo v0.7.0</span>
+    <span class="flinks">
+      <a href="https://www.linkedin.com/company/hku-camo/">LinkedIn</a>
+      <a href="https://x.com/camo_hku">X</a>
+      <a href="mailto:camo@hku.hk">camo@hku.hk</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // --- Header: measure once and expose as a token so every sticky offset follows it ---
+  var header = document.getElementById('siteHeader');
+  function measureHeader(){
+    if(!header) return;
+    document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+  }
+  measureHeader();
+  window.addEventListener('resize', measureHeader);
+  window.addEventListener('load', measureHeader);
+  if('ResizeObserver' in window && header){ new ResizeObserver(measureHeader).observe(header); }
+
+  // --- Dropdowns: hover is CSS; JS adds keyboard support and aria state ---
+  Array.prototype.forEach.call(document.querySelectorAll('.has-children'), function(li){
+    var trigger = li.querySelector(':scope > a');
+    function setExpanded(v){ if(trigger) trigger.setAttribute('aria-expanded', v ? 'true' : 'false'); }
+    li.addEventListener('mouseenter', function(){ setExpanded(true); });
+    li.addEventListener('mouseleave', function(){ setExpanded(false); });
+    li.addEventListener('focusin',  function(){ setExpanded(true); });
+    li.addEventListener('focusout', function(e){
+      if(!li.contains(e.relatedTarget)) setExpanded(false);
+    });
+    li.addEventListener('keydown', function(e){
+      if(e.key === 'Escape'){ setExpanded(false); if(trigger) trigger.focus(); }
+    });
+  });
+
+  // ---------------------------------------------------------------
+  //  SCROLL MODEL
+  //  Stage 1  pointer over the article  -> the page scrolls
+  //  Stage 2  pointer over the sidebar  -> the sidebar scrolls alone,
+  //           both directions (overscroll-behavior:contain stops it
+  //           jolting the page)
+  //  Stage 3  DOWN, page at its bottom -> the scroll is handed to the
+  //           sidebar until it too reaches its bottom.
+  //  Scrolling UP is deliberately NOT handled here: the page scrolls
+  //  natively and the sidebar keeps its own position. Moving the rail
+  //  upward is Stage 2 and requires the pointer to be over it, so the
+  //  rail only ever moves when the pointer says so.
+  //  Desktop only: below 960px the sidebar is static and the page
+  //  scrolls as one document.
+  // ---------------------------------------------------------------
+  var sidebar = document.querySelector('.sidebar');
+
+  function twoColumnLayout(){ return window.matchMedia('(min-width:961px)').matches; }
+  function pageAtBottom(){
+    var d = document.documentElement;
+    return window.innerHeight + window.scrollY >= d.scrollHeight - 2;
+  }
+  function sidebarRange(){
+    return sidebar ? sidebar.scrollHeight - sidebar.clientHeight : 0;
+  }
+  // Wheels do not all speak pixels: deltaMode 1 reports lines, 2 reports
+  // pages. Left unconverted, such a wheel would advance the handoff by a
+  // few pixels per notch and feel broken.
+  function deltaPx(e){
+    if(e.deltaMode === 1) return e.deltaY * 16;
+    if(e.deltaMode === 2) return e.deltaY * window.innerHeight;
+    return e.deltaY;
+  }
+
+  window.addEventListener('wheel', function(e){
+    if(!sidebar || !twoColumnLayout()) return;
+    if(sidebar.contains(e.target)) return;   // Stage 2 — native, leave alone
+    if(e.deltaY <= 0) return;                // UP — page only; rail keeps its place
+    if(!pageAtBottom()) return;              // Stage 1 — page still has room
+
+    // Stage 3 — the page is exhausted; hand the scroll to the sidebar
+    var max = sidebarRange();
+    if(max > 1 && sidebar.scrollTop < max - 1){
+      e.preventDefault();
+      sidebar.scrollTop = Math.min(sidebar.scrollTop + deltaPx(e), max);
+    }
+  }, {passive:false});
+
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.section'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('.toc-item'));
+  var thread = document.getElementById('tocThread');
+  var track = document.querySelector('.toc-track');
+  var topBar = document.getElementById('progressTop');
+  // Unified reading model — a single calculation drives the active item,
+  // the done states, AND the thread height, so they can never disagree.
+  var READ_LINE = 0.30; // the "reading line" sits 30% down the viewport
+
+  function nodeY(i){ return items[i].offsetTop + 18; } // node centre within .toc
+
+  function update(){
+    // The reading line is measured within the visible area BELOW the sticky header
+    var headerH = header ? header.offsetHeight : 0;
+    var line = headerH + (window.innerHeight - headerH) * READ_LINE;
+    var doc = document.documentElement;
+    var atEnd = window.scrollY + window.innerHeight >= doc.scrollHeight - 2;
+
+    // Active = the last section whose top has crossed the reading line
+    var active = 0;
+    for(var i = 0; i < sections.length; i++){
+      if(sections[i].getBoundingClientRect().top <= line){ active = i; } else { break; }
+    }
+    // Progress WITHIN the active section (0 → 1 as the reader moves toward the next)
+    var rect = sections[active].getBoundingClientRect();
+    var nextTop = active < sections.length - 1
+      ? sections[active + 1].getBoundingClientRect().top
+      : rect.bottom;
+    var span = nextTop - rect.top;
+    var p = span > 0 ? Math.min(Math.max((line - rect.top) / span, 0), 1) : 0;
+    if(rect.top > line){ p = 0; }
+    if(atEnd){ active = sections.length - 1; p = 1; }
+
+    // States: done (read) / active (reading) / upcoming
+    items.forEach(function(it, i){
+      it.classList.toggle('is-done', i < active);
+      it.classList.toggle('is-active', i === active);
+      var a = it.querySelector('a');
+      if(i === active){ a.setAttribute('aria-current','true'); } else { a.removeAttribute('aria-current'); }
+    });
+
+    // Thread is anchored to the nodes: it always reaches the active node,
+    // then interpolates toward the next node as the section is read.
+    if(track && thread){
+      var start = nodeY(active) - 8; // thread origin sits 8px from .toc top
+      var target = (active < items.length - 1) ? (nodeY(active + 1) - 8) : track.offsetHeight;
+      thread.style.height = Math.max(start + (target - start) * p, 0) + 'px';
+    }
+    // Mobile top bar keeps simple whole-page progress
+    if(topBar){
+      var pct = Math.min(Math.max(doc.scrollTop / (doc.scrollHeight - window.innerHeight), 0), 1);
+      topBar.style.width = (pct * 100) + '%';
+    }
+  }
+  var ticking = false;
+  function onScroll(){
+    if(ticking){ return; }
+    ticking = true;
+    requestAnimationFrame(function(){ update(); ticking = false; });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  update();
+
+  // Copy citation
+  var btn = document.getElementById('citeCopy');
+  var label = document.getElementById('citeCopyLabel');
+  if(btn){
+    btn.addEventListener('click', function(){
+      var text = document.getElementById('citeText').innerText;
+      function ok(){ label.textContent = 'Copied'; setTimeout(function(){ label.textContent = 'Copy citation'; }, 1800); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(ok);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); ok(); }catch(e){}
+        document.body.removeChild(ta);
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
