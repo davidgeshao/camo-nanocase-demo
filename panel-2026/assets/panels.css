@@ -59,7 +59,7 @@ button { cursor:pointer }
 .event .name { display:block; color:var(--ink); font:700 15px/1.4 var(--sans) }
 .event .role { display:block; max-width:31ch; margin:5px auto 0; color:var(--slate); font:500 13px/1.5 var(--sans); text-wrap:balance }
 .event .moderator { display:block; font:600 12px/1.4 var(--sans); color:var(--red); margin-top:6px }
-.event .discussion { max-width:800px; margin:24px auto 0; padding-bottom:clamp(48px,6.5vw,88px) }
+.event .discussion { margin:24px 0 0; padding-bottom:clamp(48px,6.5vw,88px) }
 .event .excerpt { list-style:none }
 .event .excerpt li { display:grid; grid-template-columns:140px minmax(0,1fr); align-items:baseline; gap:24px; padding:22px 0; }
 .event .excerpt li+li { border-top:1px solid var(--rule) }
@@ -68,14 +68,13 @@ button { cursor:pointer }
 .event .continuation { display:flex; align-items:center; gap:14px; font:700 clamp(23px,2.5vw,30px)/1.22 var(--sans); letter-spacing:-.02em; margin:52px 0 16px }
 .event .topics { border-bottom:1px solid var(--rule); flex-wrap:wrap; row-gap:4px; column-gap:24px }
 .event .topics button { font-size:13px }
-.event .exchange { margin:28px auto 0; max-width:720px }
+.event .exchange { margin:28px 0 0 }
 .event .exchange h4 { font:700 clamp(19px,2vw,22px)/1.35 var(--sans); letter-spacing:-.012em }
 .event .exchange p { margin-top:16px }
 .event :is([role="tabpanel"],.continuation,.topics,.excerpt) { scroll-margin-top:calc(var(--head,76px) + var(--switch,48px) + 22px) }
 .event:not(.event-ready) .navigation { display:none }
 .event:not(.event-ready) article+article { border-top:1px solid var(--rule) }
 @media(max-width:840px) {
-  .event-stories { max-width:760px }
   .event .event-lead { grid-template-columns:minmax(0,1fr); gap:24px; margin-block:30px 26px }
   .event .article-title { max-width:26ch; font-size:clamp(33px,6.5vw,46px) }
   .event .intro { margin-top:14px; font-size:21px }
@@ -122,3 +121,44 @@ button { cursor:pointer }
   .event .articles button { font-size:12px }
 }
 @media (max-height:460px) { .event-ready .event-switch { position:static } }
+
+/* Use the same outside edges as the speaker row. The topic controls keep their
+   place in the reading order, moving alongside the exchange on wider screens. */
+@media screen and (min-width:961px) {
+  .event-ready .discussion {
+    display:grid; grid-template-columns:minmax(0,1fr) clamp(275px,26vw,312px);
+    column-gap:clamp(42px,5vw,78px); align-items:start; margin-top:38px;
+  }
+  .event-ready .excerpt { grid-column:1; grid-row:1 }
+  .event-ready .excerpt li { grid-template-columns:clamp(110px,10vw,132px) minmax(0,1fr); gap:20px }
+  .event-ready .excerpt li:first-child { padding-top:0 }
+  .event-ready .pivot { grid-column:1; grid-row:2 }
+  .event-ready .exchange { grid-column:1; grid-row:3; margin-top:40px }
+  .event-ready .topic-rail {
+    grid-column:2; grid-row:1 / 4; position:sticky; top:calc(var(--head,76px) + var(--switch,48px) + 24px);
+    max-height:calc(100dvh - var(--head,76px) - var(--switch,48px) - 42px); overflow:auto;
+    padding:4px; margin:-4px; scrollbar-width:thin;
+  }
+  .event-ready .continuation {
+    font:700 19px/1.5 var(--sans); margin:0 0 16px; gap:11px; letter-spacing:-.02em;
+  }
+  .event-ready .topics { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; border:0 }
+  .event-ready .topics button {
+    display:flex; gap:14px; align-items:center; justify-content:space-between;
+    border:1px solid var(--rule); border-radius:10px; min-height:54px; padding:13px 17px;
+    font:600 14px/1.45 var(--sans); color:var(--ink); background:white;
+    transition:color 150ms, background-color 150ms, border-color 150ms;
+  }
+  .event-ready .topics button::after {
+    position:static; flex:none; opacity:1; height:8px; width:8px; margin:0 2px 4px 0;
+    background:none; border:solid currentColor; border-width:0 1.6px 1.6px 0; transform:rotate(45deg);
+  }
+  .event-ready .topics button:is(:hover,:focus-visible) {
+    color:var(--deep); border-color:var(--red); background:var(--tint);
+  }
+  .event-ready .topics button[aria-selected=true] { background:var(--red); color:white; border-color:var(--red) }
+  .event-ready .topics button[aria-selected=true]:hover { background:var(--deep) }
+  .event-ready .topics button:focus-visible { outline-offset:2px }
+  .event-ready .topics button:hover::after { opacity:1 }
+}
+@media (prefers-reduced-motion:reduce) { .event-ready .topics button { transition:none } }

@@ -9,10 +9,11 @@
   const tabFor = panel => document.getElementById(panel.getAttribute('aria-labelledby'));
   const isTopic = panel => panel.classList.contains('exchange');
   const stacked = matchMedia('(max-width:700px)');
+  const sideBySide = matchMedia('(min-width:961px)');
   function measure() {
     root.style.setProperty('--head', header.offsetHeight + 'px');
     root.style.setProperty('--switch', (getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight : 0) + 'px');
-    root.querySelectorAll('.topics').forEach(list => list.setAttribute('aria-orientation', stacked.matches?'vertical':'horizontal'));
+    root.querySelectorAll('.topics').forEach(list => list.setAttribute('aria-orientation', (stacked.matches || sideBySide.matches) ? 'vertical' : 'horizontal'));
   }
   function select(tab) {
     tabsOf(tab.closest('[role=tablist]')).forEach(candidate => {
@@ -23,7 +24,7 @@
     });
   }
   function bringIntoView(panel) {
-    const anchor = isTopic(panel) ? panel.closest('article').querySelector('.continuation') : panel;
+    const anchor = isTopic(panel) && !sideBySide.matches ? panel.closest('article').querySelector('.continuation') : panel;
     anchor.scrollIntoView({block:'start',behavior:'instant'});
   }
   function change(tab) {
@@ -32,7 +33,7 @@
     const belowOpening = !isTopic(panel) && bar.getBoundingClientRect().top <= header.offsetHeight + 1;
     select(tab);
     if (location.hash !== '#' + panel.id) history.pushState({}, '', '#' + panel.id);
-    if (belowOpening || (isTopic(panel) && tab.getBoundingClientRect().top < offset)) bringIntoView(panel);
+    if (belowOpening || (isTopic(panel) && (sideBySide.matches || tab.getBoundingClientRect().top < offset))) bringIntoView(panel);
   }
   function restore() {
     const id = location.hash.slice(1);
