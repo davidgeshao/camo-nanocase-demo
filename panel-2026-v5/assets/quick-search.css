@@ -1,0 +1,20 @@
+/* Scope every rule to the header's own search, not the results page. */
+form :is(.cq-panel,.cq-panel *){box-sizing:border-box}
+form .cq-panel[hidden]{display:none!important}
+form .cq-panel{position:fixed;z-index:1200;display:block;overflow-y:auto;overscroll-behavior:contain;padding:9px;border:1px solid #d9e0e9;border-radius:12px;background:#fff;box-shadow:0 13px 36px #0f27441c;color:#102841;text-align:left;font:600 14px/1.5 "CAMO Montserrat",Montserrat,system-ui,sans-serif;letter-spacing:normal;max-width:calc(100vw - 24px);scroll-behavior:auto}
+form .cq-panel .cq-cap,form .cq-panel .cq-type{color:#5a6b80;font:650 11px/1.4 "CAMO Montserrat",Montserrat,system-ui,sans-serif;letter-spacing:.065em;text-transform:uppercase}
+form .cq-panel .cq-cap{padding:9px 12px 5px}
+form .cq-panel a[role=option]{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:3px;min-height:44px;padding:9px 12px;color:#102841!important;text-decoration:none!important;font:inherit;line-height:1.45;letter-spacing:normal;text-transform:none;border-radius:7px;overflow-wrap:anywhere;white-space:normal}
+form .cq-panel .cq-label{font:inherit;color:inherit}
+form .cq-panel a.cq-hit .cq-label{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+form .cq-panel a[role=option]:is(:hover,:focus-visible,[aria-selected=true]){color:#97172e!important;background:#f8eef0}
+form .cq-panel a.cq-agent{margin-top:5px;border-top:1px solid #d9e0e9;color:#9d1934!important}
+form .cq-panel a:is(.cq-agent,.cq-full){display:flex;flex-direction:row;justify-content:space-between;align-items:center}
+form .cq-panel a:is(.cq-agent,.cq-full)::after{content:"→";font-size:18px}
+form .cq-panel a.cq-full{font-size:13px}
+@media(max-width:980px){header .site-search input[type=search],header .camo-wp-site-search input[type=search]{font-size:16px}}
+header form[data-quick-bound="1"]:focus-within{outline:0;box-shadow:0 0 0 2px #a71836}
+header form[data-quick-bound="1"] input[type="search"]:focus-visible{outline:0}
+@media(min-width:981px){header.camo-v4-at-top form[data-quick-bound="1"]:focus-within{box-shadow:0 0 0 2px white}}
+@media(max-width:600px){form .cq-panel a[role=option]{padding-block:6px}form .cq-panel .cq-type{font-size:10px}form .cq-panel a.cq-hit{gap:2px}}
+@media(forced-colors:active){header form[data-quick-bound="1"]:focus-within{outline:2px solid Highlight}}

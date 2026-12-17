@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 1600 154" preserveAspectRatio="none">
+ <defs>
+ <linearGradient id="wine" x1="0" x2="1"><stop stop-color="#A71836" stop-opacity=".22"/><stop offset=".38" stop-color="#A71836" stop-opacity=".41"/><stop offset=".7" stop-color="#B51E41" stop-opacity=".7"/><stop offset="1" stop-color="#A71836" stop-opacity=".56"/></linearGradient>
+ <linearGradient id="navy"><stop stop-color="#0F2744" stop-opacity=".44"/><stop offset=".43" stop-color="#334F70" stop-opacity=".23"/><stop offset=".86" stop-color="#A71836" stop-opacity=".09"/><stop offset="1" stop-color="#A71836" stop-opacity=".21"/></linearGradient></defs>
+ <path d="M-14 74.00 C185 17.00 294 16.00 493 64.00 S883 161.00 1117 100.00 S1406 24.00 1614 48.00" stroke="url(#navy)" stroke-width=".9" vector-effect="non-scaling-stroke"/>
+ <path d="M-14 79.60 C185 23.40 294 23.50 493 67.90 S883 156.60 1117 96.20 S1406 26.40 1614 52.90" stroke="url(#navy)" stroke-width=".9" vector-effect="non-scaling-stroke"/>
+ <path d="M-14 85.20 C185 29.80 294 31.00 493 71.80 S883 152.20 1117 92.40 S1406 28.80 1614 57.80" stroke="url(#navy)" stroke-width=".9" vector-effect="non-scaling-stroke"/>
+ <path d="M-14 90.80 C185 36.20 294 38.50 493 75.70 S883 147.80 1117 88.60 S1406 31.20 1614 62.70" stroke="url(#navy)" stroke-width=".9" vector-effect="non-scaling-stroke"/>
+ <path d="M-14 96.40 C185 42.60 294 46.00 493 79.60 S883 143.40 1117 84.80 S1406 33.60 1614 67.60" stroke="url(#navy)" stroke-width=".9" vector-effect="non-scaling-stroke"/>
+ <path d="M-14 102.00 C185 49.00 294 53.50 493 83.50 S883 139.00 1117 81.00 S1406 36.00 1614 72.50" stroke="url(#navy)" stroke-width=".9" vector-effect="non-scaling-stroke"/>
+ <path d="M-14 107.60 C185 55.40 294 61.00 493 87.40 S883 134.60 1117 77.20 S1406 38.40 1614 77.40" stroke="url(#navy)" stroke-width=".9" vector-effect="non-scaling-stroke"/>
+ <path d="M-14 113.20 C185 61.80 294 68.50 493 91.30 S883 130.20 1117 73.40 S1406 40.80 1614 82.30" stroke="url(#navy)" stroke-width=".9" vector-effect="non-scaling-stroke"/>
+ <path d="M-14 118.80 C185 68.20 294 76.00 493 95.20 S883 125.80 1117 69.60 S1406 43.20 1614 87.20" stroke="url(#navy)" stroke-width=".9" vector-effect="non-scaling-stroke"/>
+ <path d="M-14 124.40 C185 74.60 294 83.50 493 99.10 S883 121.40 1117 65.80 S1406 45.60 1614 92.10" stroke="url(#navy)" stroke-width=".9" vector-effect="non-scaling-stroke"/>
+ <path d="M-14 130.00 C185 81.00 294 91.00 493 103.00 S883 117.00 1117 62.00 S1406 48.00 1614 97.00" stroke="url(#navy)" stroke-width=".9" vector-effect="non-scaling-stroke"/>
+ <path d="M-14 140.00 C290 141.00 544 145.00 819 79.00 S1220 -48.00 1614 108.00" stroke="url(#wine)" stroke-width="0.87" vector-effect="non-scaling-stroke"/>
+ <path d="M-14 136.71 C290 135.41 544 146.70 819 83.43 S1220 -37.27 1614 104.12" stroke="url(#wine)" stroke-width="0.91" vector-effect="non-scaling-stroke"/>
+ <path d="M-14 133.41 C290 129.82 544 148.31 819 87.79 S1220 -26.66 1614 100.24" stroke="url(#wine)" stroke-width="0.94" vector-effect="non-scaling-stroke"/>
+ <path d="M-14 130.12 C290 124.24 544 149.72 819 92.03 S1220 -16.29 1614 96.35" stroke="url(#wine)" stroke-width="0.98" vector-effect="non-scaling-stroke"/>
+ <path d="M-14 126.82 C290 118.65 544 150.84 819 96.09 S1220 -6.29 1614 92.47" stroke="url(#wine)" stroke-width="1.00" vector-effect="non-scaling-stroke"/>
+ <path d="M-14 123.53 C290 113.06 544 151.59 819 99.92 S1220 3.25 1614 88.59" stroke="url(#wine)" stroke-width="1.03" vector-effect="non-scaling-stroke"/>
+ <path d="M-14 120.24 C290 107.47 544 151.91 819 103.48 S1220 12.26 1614 84.71" stroke="url(#wine)" stroke-width="1.05" vector-effect="non-scaling-stroke"/>
+ <path d="M-14 116.94 C290 101.88 544 151.74 819 106.74 S1220 20.65 1614 80.82" stroke="url(#wine)" stroke-width="1.06" vector-effect="non-scaling-stroke"/>
+ <path d="M-14 113.65 C290 96.29 544 151.05 819 109.66 S1220 28.39 1614 76.94" stroke="url(#wine)" stroke-width="1.07" vector-effect="non-scaling-stroke"/>
+ <path d="M-14 110.35 C290 90.71 544 149.81 819 112.25 S1220 35.44 1614 73.06" stroke="url(#wine)" stroke-width="1.07" vector-effect="non-scaling-stroke"/>
+ <path d="M-14 107.06 C290 85.12 544 148.04 819 114.50 S1220 41.82 1614 69.18" stroke="url(#wine)" stroke-width="1.06" vector-effect="non-scaling-stroke"/>
+ <path d="M-14 103.76 C290 79.53 544 145.73 819 116.42 S1220 47.55 1614 65.29" stroke="url(#wine)" stroke-width="1.05" vector-effect="non-scaling-stroke"/>
+ <path d="M-14 100.47 C290 73.94 544 142.94 819 118.04 S1220 52.67 1614 61.41" stroke="url(#wine)" stroke-width="1.03" vector-effect="non-scaling-stroke"/>
+ <path d="M-14 97.18 C290 68.35 544 139.72 819 119.38 S1220 57.24 1614 57.53" stroke="url(#wine)" stroke-width="1.00" vector-effect="non-scaling-stroke"/>
+ <path d="M-14 93.88 C290 62.76 544 136.13 819 120.50 S1220 61.35 1614 53.65" stroke="url(#wine)" stroke-width="0.98" vector-effect="non-scaling-stroke"/>
+ <path d="M-14 90.59 C290 57.18 544 132.25 819 121.44 S1220 65.11 1614 49.76" stroke="url(#wine)" stroke-width="0.94" vector-effect="non-scaling-stroke"/>
+ <path d="M-14 87.29 C290 51.59 544 128.18 819 122.25 S1220 68.62 1614 45.88" stroke="url(#wine)" stroke-width="0.91" vector-effect="non-scaling-stroke"/>
+ <path d="M-14 84.00 C290 46.00 544 124.00 819 123.00 S1220 72.00 1614 42.00" stroke="url(#wine)" stroke-width="0.87" vector-effect="non-scaling-stroke"/>
+<path fill="#A71836" d="M-10 151 C365 106 538 173 856 134 S1325 69 1610 129 V160 H-10Z"/>
+</svg>
