@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>If AI Catches the Mistakes, Who Learns from Them? | HKU CAMO</title>
+  <link rel="stylesheet" href="assets/site-shell.css?v=2026-12-14-papers-1">
+  <script src="assets/site-shell.js?v=2026-12-14-papers-1" defer></script>
+  <link rel="stylesheet" href="assets/panels.css?v=2026-12-16-recap-1">
+  <script src="assets/panels.js?v=2026-12-16-recap-1" defer></script>
+<style>
+.event .series{font-size:clamp(33px,4.05vw,51px);margin:16px 0 14px;letter-spacing:-.028em}
+.event .deck{max-width:900px;font:400 clamp(19px,1.58vw,22px)/1.44 var(--serif);color:var(--ink);margin:0 0 10px}
+.event .event-path{flex-wrap:wrap;font-size:11px;letter-spacing:.08em}
+.event .article-title{font-size:clamp(34px,3.6vw,49px);text-wrap:balance}
+.event .people a{display:block;color:inherit;text-decoration:none}
+.event .people a:hover .name,.event .people a:focus-visible .name{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.event .recap-copy>h3:first-child{margin-top:0}
+.event .recap-copy strong{color:var(--ink)}
+.event .recap-copy h3{font-size:clamp(26px,2.12vw,31px);text-wrap:pretty}
+.event .recap-toc nav a{display:grid;gap:4px;font-weight:500}
+.event .recap-toc nav a b{font-size:13px;color:var(--ink);font-weight:700}
+.event .recap-toc nav a[aria-current] b{color:var(--red)}
+.event .recap-toc nav a span{font-size:12px}
+.event .recap-date{letter-spacing:.045em;text-transform:uppercase;font-size:12px}
+.event .event-lead{margin-top:26px}
+.event .roster-links{margin:22px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+.event .roster-links a{color:var(--ink);font:600 13px/1.5 var(--sans);text-decoration:none;display:flex;gap:7px;align-items:baseline}
+.event .roster-links a span{font-weight:500;color:var(--red);font-size:11px}
+.event .roster-links a:is(:focus-visible,:hover){color:var(--red);text-decoration:underline}
+.event .roster-links a em{font-size:13px;font-style:normal;color:var(--red)}
+@media(max-width:840px){.event .roster-links{display:none}.event .deck{font-size:19px}.event .event-path{font-size:10px}.event .series{margin-top:14px}.event .recap-copy h3:first-child{margin-top:23px}.event .article-title{font-size:32px}}
+@media(max-width:600px){.event .event-path{gap:6px}.event .event-path:before{width:15px}.event .event-path .event-name{width:100%;margin-top:4px;color:var(--red)}.event .event-path .sep{display:none}.event .deck{font-size:18px}.event .recap-date{font-size:11px}.event .event-lead{margin-block:20px 22px}}
+</style></head>
+<body>
+
+<a class="camo-skip-link" href="#article">Skip to content</a>
+<header class="site-header" lang="en">
+  <div class="header-inner">
+    <a class="brand" href="https://camo.hku.hk/"><img src="assets/camo-logo.png" width="1209" height="426" alt="HKU CAMO home"></a>
+    <button class="mobile-menu" aria-expanded="false" aria-controls="site-navigation" type="button" aria-label="Open main menu"><span></span></button>
+    <nav id="site-navigation" class="site-navigation" aria-label="Main navigation">
+      <ul class="site-nav-list"><li class="nav-group"><a href="https://camo.hku.hk/about-us/" class="top-link">About Us</a><button class="section-toggle" type="button" aria-label="About Us menu" aria-expanded="false" aria-controls="menu-1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button><div class="nav-panel" id="menu-1" hidden><ul class="menu-items"><li><a href="https://camo.hku.hk/people/">People</a></li>
+<li><a href="https://camo.hku.hk/contact/">Contact</a></li></ul></div></li><li class="nav-group"><a href="https://camo.hku.hk/research-labs/" class="top-link">Research Labs</a><button class="section-toggle" type="button" aria-label="Research Labs menu" aria-expanded="false" aria-controls="menu-2"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button><div class="nav-panel" id="menu-2" hidden><ul class="menu-items"><li><a href="https://camo.hku.hk/research-labs/research-labs-deloitte-hku-lab-for-organizational-transformation/">Deloitte–HKU Lab for Organizational Transformation</a></li>
+<li><a href="https://camo.hku.hk/research-labs/research-labs-lab-for-ai-agents-in-business-and-economics/">Lab for AI-Agents in Business and Economics</a></li>
+<li><a href="https://camo.hku.hk/research-labs/research-labs-ai-implementation-lab/">AI Implementation (AI²) Lab</a></li>
+<li><a href="https://camo.hku.hk/research-labs/research-labs-lab-for-the-future-of-work-and-well-being/">Lab for the Future of Work and Well-being</a></li>
+<li><a href="https://camo.hku.hk/research-labs/research-labs-the-human-artificial-intelligence-lab/">The Human-Artificial Intelligence Lab</a></li></ul></div></li><li class="nav-group"><a href="https://camo.hku.hk/camo-library/resources/" class="top-link">Resources</a><button class="section-toggle" type="button" aria-label="Resources menu" aria-expanded="false" aria-controls="menu-3"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button><div class="nav-panel" id="menu-3" hidden><ul class="menu-items"><li><a href="https://camo.hku.hk/camo-library/nano-cases/">Nano Cases</a></li>
+<li><a href="https://camo.hku.hk/camo-library/survey-reports/">Survey Reports</a></li>
+<li><a href="https://camo.hku.hk/camo-library/working-papers/">Working Papers</a><ul class="menu-items"><li><a href="https://camo.hku.hk/camo-library/working-papers/#current">Current Working Papers</a></li>
+<li><a href="https://camo.hku.hk/camo-library/working-papers/#submit">Submit your working paper</a></li></ul></li>
+<li><a href="https://camo.hku.hk/MS-Paper/">Paper Map</a></li></ul></div></li><li class="nav-group is-current"><a href="https://camo.hku.hk/camo-library/media/" class="top-link">Media</a><button class="section-toggle" type="button" aria-label="Media menu" aria-expanded="false" aria-controls="menu-4"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button><div class="nav-panel" id="menu-4" hidden><ul class="menu-items"><li><a href="https://camo.hku.hk/camo-library/media/#publications">Publications</a></li>
+<li><a href="https://camo.hku.hk/events/">Events</a></li>
+<li><a href="https://camo.hku.hk/category/media-report/">Media Reports</a></li></ul></div></li><li class="nav-group"><button class="top-link section-toggle section-toggle-label" type="button" aria-expanded="false" aria-controls="menu-5">Communities<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button><div class="nav-panel" id="menu-5" hidden><ul class="menu-items"><li><a href="https://www.hku.hk/">The University of Hong Kong</a></li>
+<li><a href="https://datascience.hku.hk/">HKU Institute of Data Science</a></li>
+<li><a href="https://www.hkubs.hku.hk/">HKU Business School</a><ul class="menu-items"><li><a href="https://www.orgecon.hku.hk/">The Org Econ Group at HKU</a></li>
+<li><a href="https://www.hkubs.hku.hk/research/academic-areas/">Management and Strategy Area, HKUBS</a></li>
+<li><a href="https://www.hkubs.hku.hk/research/academic-areas/">Economics Area, HKUBS</a></li></ul></li></ul></div></li></ul>
+      <form class="site-search" role="search" aria-label="Search the CAMO website" action="https://camo.hku.hk/" method="get">
+        <input type="search" name="s" aria-label="Search CAMO" placeholder="Search CAMO" required>
+        <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg></button>
+      </form>
+    </nav>
+  </div>
+</header>
+<main id="article" class="event" tabindex="-1">
+  <header class="event-mast wrap">
+    <nav class="event-path" aria-label="Breadcrumb"><a href="https://camo.hku.hk/camo-library/media/">Media</a><span aria-hidden="true">/</span><a href="https://camo.hku.hk/events/">Events</a><span aria-hidden="true" class="sep">/</span><span class="event-name">CAMO Annual Conference 2026</span></nav>
+    <h1 class="series" data-copy>If AI Catches the Mistakes, Who Learns from Them?</h1>
+<p class="deck" data-copy>For Deloitte China’s Pascal Hua, many of the exceptions that reach a manager’s desk begin as routine mistakes that AI can prevent. Sarena Lin pointed out what managers might lose in the process. Reviewing those mistakes is how they learn to recognize a genuine exception.</p><p class="deck" data-copy>At HKU CAMO’s 2026 Annual Conference, two roundtables explored how organizations can put AI to work while giving people the experience to make difficult decisions.</p>
+  </header>
+  <div class="event-switch"><div class="wrap"><div class="navigation articles" role="tablist" aria-label="Conference recaps">
+    <button class="cursor-interaction" id="camo-transformation-tab" role="tab" type="button" aria-controls="camo-transformation" aria-selected="true">Organizational transformation</button>
+    <button class="cursor-interaction" id="camo-talent-tab" role="tab" type="button" aria-controls="camo-talent" aria-selected="false">Talent and careers</button>
+  </div></div></div>
+  <div class="wrap event-stories">
+    <article id="camo-transformation" role="tabpanel" aria-labelledby="camo-transformation-tab">
+      <div class="event-lead">
+        <header><p class="recap-date">Panel 01 / Organizational transformation</p>
+  <h2 class="article-title" data-source="title" tabindex="0" data-copy>How AI Changes Who Makes Decisions at Work</h2>
+  <nav class="roster-links" aria-label="Speaker perspectives"><a href="#matthias-fahn"><span>01</span>Prof. Matthias Fahn<em aria-hidden="true">↓</em></a><a href="#sarena-lin"><span>02</span>Sarena Lin<em aria-hidden="true">↓</em></a><a href="#pascal-hua"><span>03</span>Pascal Hua<em aria-hidden="true">↓</em></a><a href="#felix-liu"><span>04</span>Felix Liu<em aria-hidden="true">↓</em></a></nav></header>
+  <figure class="lead-photo">
+      <img width="1200" height="800" decoding="async" alt="Sarena Lin speaks into a microphone with Matthias Fahn, Pascal Hua and Felix Liu seated beside her."
+           src="assets/photos/transformation-roundtable.jpg">
+      <figcaption>The Transformation Roundtable · Leading Through the AI Shift</figcaption>
+    </figure>
+      </div>
+      <ul class="people" role="list" aria-label="Panel speakers and moderator">
+      <li><a href="#matthias-fahn">
+        <div class="portrait-frame" aria-hidden="true" style="--zoom:310%; --x:30.810%; --y:12.875%; background-image:url(assets/photos/matthias-fahn.jpg)"></div>
+        <strong class="name">Prof. Matthias Fahn</strong>
+        <span class="role">Associate Director, HKU CAMO</span>
+        <span class="moderator">Moderator</span>
+      </a></li>
+      <li><a href="#pascal-hua">
+        <div class="portrait-frame" aria-hidden="true" style="--zoom:241%; --x:53.418%; --y:8.220%; background-image:url(assets/photos/pascal-hua.jpg)"></div>
+        <strong class="name">Pascal Hua</strong>
+        <span class="role">Head of Consulting, Deloitte China</span>
+      </a></li>
+      <li><a href="#sarena-lin">
+        <div class="portrait-frame" aria-hidden="true" style="--zoom:250%; --x:51.667%; --y:5.000%; background-image:url(assets/photos/sarena-lin.jpg)"></div>
+        <strong class="name">Sarena Lin</strong>
+        <span class="role">Former Chief Transformation Officer, The Hong Kong Jockey Club and Bayer</span>
+      </a></li>
+      <li><a href="#felix-liu">
+        <div class="portrait-frame" aria-hidden="true" style="--zoom:251%; --x:45.013%; --y:5.208%; background-image:url(assets/photos/felix-liu.jpg)"></div>
+        <strong class="name">Felix Liu</strong>
+        <span class="role">Vice President, Alibaba Group</span>
+      </a></li>
+    </ul>
+      <div class="recap-columns">
+  <details class="recap-toc" open><summary>Speaker perspectives</summary>
+  <nav aria-label="Speaker perspectives"><ol><li><a href="#matthias-fahn"><b>1. Professor Matthias Fahn</b><span>Some decisions no longer need a human</span></a></li><li><a href="#sarena-lin"><b>2. Sarena Lin</b><span>The person approving a request may know the least about it</span></a></li><li><a href="#pascal-hua"><b>3. Pascal Hua</b><span>Faster tasks can leave the overall process unchanged</span></a></li><li><a href="#felix-liu"><b>4. Felix Liu</b><span>One analyst’s expertise can reach a hundred colleagues</span></a></li></ol></nav></details>
+  <div class="recap-copy"><h3 id="matthias-fahn" tabindex="-1" data-copy data-source="heading">1. Some decisions no longer need a human</h3>
+<p data-copy data-source="paragraph">Better information could give frontline employees more authority. It could just as easily allow senior executives to intervene in everyday decisions. For <strong>Professor Matthias Fahn</strong>, associate director of HKU CAMO, both possibilities rest on the assumption that someone still needs to make the call.</p>
+<p data-copy data-source="paragraph">“First, we have to identify what decisions remain that need to be made by humans,” Fahn said. Only then, he suggested, can companies decide how much authority to delegate.</p>
+<h3 id="sarena-lin" tabindex="-1" data-copy data-source="heading">2. The person approving a request may know the least about it</h3>
+<p data-copy data-source="paragraph"><strong>Sarena Lin</strong>, former chief transformation officer at the Hong Kong Jockey Club and Bayer, described a company that automated its travel policy checks. Requests above a set limit still went to a senior manager, who went straight back to the team that filed the request. “Can you explain to me why this is an exception?”</p>
+<p data-copy data-source="paragraph">The software could flag an exception. The authority to approve it still sat several levels away from the people who understood why the trip was necessary.</p>
+<h3 id="pascal-hua" tabindex="-1" data-copy data-source="heading">3. Faster tasks can leave the overall process unchanged</h3>
+<p data-copy data-source="paragraph">At a delivery center overseen by <strong>Pascal Hua</strong>, head of consulting at Deloitte China, employees completed their AI training and passed the required exam. Individual tasks took less time. The work took just as long to move through the center.</p>
+<p data-copy data-source="paragraph">Hua called this a problem of “agent–process fit.” Employees had little authority or incentive to take on more work with the time they saved. The center changed how it rewarded employees and opened a technical career path for experienced developers who had moved into management.</p>
+<h3 id="felix-liu" tabindex="-1" data-copy data-source="heading">4. One analyst’s expertise can reach a hundred colleagues</h3>
+<p data-copy data-source="paragraph"><strong>Felix Liu</strong>, a vice president at Alibaba Group, had roughly one business analyst for every 100 employees in his department. Each analyst could usually handle detailed questions from just one or two senior leaders.</p>
+<p data-copy data-source="paragraph">Each analyst built a digital twin, an AI counterpart that could field questions from across the department. When a colleague flagged an unhelpful answer, the analyst investigated and corrected it. Liu saw no decline in the number of analysts. With fewer repeat questions, they had more time to learn new skills as the business changed.</p>
+<p class="recap-note" data-source="note"><em>Quotes have been lightly edited for clarity from a transcript of the session.</em></p></div></div></article>
+    <article id="camo-talent" role="tabpanel" aria-labelledby="camo-talent-tab">
+      <div class="event-lead">
+        <header><p class="recap-date">Panel 02 / Talent and careers</p>
+  <h2 class="article-title" data-source="title" tabindex="0" data-copy>How New Hires Learn to Make Difficult Calls</h2>
+  <nav class="roster-links" aria-label="Speaker perspectives"><a href="#ying-huang"><span>01</span>Ying Huang<em aria-hidden="true">↓</em></a><a href="#doreen-yin"><span>02</span>Doreen Yin<em aria-hidden="true">↓</em></a><a href="#steven-ng"><span>03</span>Steven Ng<em aria-hidden="true">↓</em></a><a href="#jie-gong"><span>04</span>Prof. Jie Gong<em aria-hidden="true">↓</em></a></nav></header>
+  <figure class="lead-photo">
+      <img width="1200" height="800" decoding="async" alt="Steven Ng speaks onstage alongside Jie Gong, Ying Huang and Doreen Yin."
+           src="assets/photos/talent-roundtable.jpg">
+      <figcaption>The Talent Roundtable · Hiring, Growing and Keeping People in the Age of AI</figcaption>
+    </figure>
+      </div>
+      <ul class="people" role="list" aria-label="Panel speakers and moderator">
+      <li><a href="#jie-gong">
+        <div class="portrait-frame" aria-hidden="true" style="--zoom:277%; --x:35.915%; --y:44.362%; background-image:url(assets/photos/jie-gong.jpg)"></div>
+        <strong class="name">Prof. Jie Gong</strong>
+        <span class="role">Associate Director, HKU CAMO</span>
+        <span class="moderator">Moderator</span>
+      </a></li>
+      <li><a href="#ying-huang">
+        <div class="portrait-frame" aria-hidden="true" style="--zoom:242%; --x:38.070%; --y:3.174%; background-image:url(assets/photos/ying-huang.jpg)"></div>
+        <strong class="name">Ying Huang</strong>
+        <span class="role">Director of Human Resources, HKUST</span>
+      </a></li>
+      <li><a href="#steven-ng">
+        <div class="portrait-frame" aria-hidden="true" style="--zoom:273%; --x:61.046%; --y:11.146%; background-image:url(assets/photos/steven-ng.jpg)"></div>
+        <strong class="name">Steven Ng</strong>
+        <span class="role">APAC Head of Learning &amp; Development, Baker McKenzie</span>
+      </a></li>
+      <li><a href="#doreen-yin">
+        <div class="portrait-frame" aria-hidden="true" style="--zoom:251%; --x:48.338%; --y:2.723%; background-image:url(assets/photos/doreen-yin.jpg)"></div>
+        <strong class="name">Doreen Yin</strong>
+        <span class="role">Group Senior Director, Organization &amp; Talent Development, Ant Group</span>
+      </a></li>
+    </ul>
+      <div class="recap-columns">
+  <details class="recap-toc" open><summary>Speaker perspectives</summary>
+  <nav aria-label="Speaker perspectives"><ol><li><a href="#ying-huang"><b>1. Ying Huang</b><span>An industry’s hiring cycle shapes a graduate’s prospects</span></a></li><li><a href="#doreen-yin"><b>2. Doreen Yin</b><span>AI can reveal skills a job title misses</span></a></li><li><a href="#steven-ng"><b>3. Steven Ng</b><span>A shorter apprenticeship can demand more time from mentors</span></a></li><li><a href="#jie-gong"><b>4. Professor Jie Gong</b><span>The chance to learn from mistakes can set employers apart</span></a></li></ol></nav></details>
+  <div class="recap-copy"><h3 id="ying-huang" tabindex="-1" data-copy data-source="heading">1. An industry’s hiring cycle shapes a graduate’s prospects</h3>
+<p data-copy data-source="paragraph"><strong>Ying Huang</strong>, director of human resources at the Hong Kong University of Science and Technology, once helped a multinational health care company recruit thousands of graduates. Within a decade, the industry had enough experienced workers to fill many of those jobs. Graduate hiring slowed long before generative AI arrived.</p>
+<p data-copy data-source="paragraph">Huang encouraged students to look at emerging industries, where even experienced professionals may be new to the work. At HKUST, her HR team recently hired four graduates. Small assignments gave them practice working with people and navigating a complex university.</p>
+<h3 id="doreen-yin" tabindex="-1" data-copy data-source="heading">2. AI can reveal skills a job title misses</h3>
+<p data-copy data-source="paragraph"><strong>Doreen Yin</strong>, group senior director of organization and talent development at Ant Group, worked outside HR five years ago. She still draws on skills from those earlier roles that her current title would never reveal.</p>
+<p data-copy data-source="paragraph">Ant Group still uses CVs. It also uses AI to identify the skills employees demonstrate in their work and update those descriptions as they take on new assignments. Matching those skills to internal openings can help employees discover roles they had never considered.</p>
+<p data-copy data-source="paragraph">Yin urged employers to give new hires a say in decisions from day one. Part of the value of hiring young people, she argued, is finding out what they might do differently.</p>
+<h3 id="steven-ng" tabindex="-1" data-copy data-source="heading">3. A shorter apprenticeship can demand more time from mentors</h3>
+<p data-copy data-source="paragraph">“The junior role is definitely not going away,” said <strong>Steven Ng</strong>, Asia Pacific head of learning and development at Baker McKenzie. AI can shorten the time junior lawyers spend repeating similar assignments. A new associate may produce an impressive report quickly. The test comes when a client starts asking questions.</p>
+<p data-copy data-source="paragraph">“We actually encourage mistakes,” Ng said. The place to make them is inside the firm, where a senior colleague can ask an associate how they reached a conclusion and why they pursued a particular question. Ng said the time that takes can feel like an “AI tax.”</p>
+<h3 id="jie-gong" tabindex="-1" data-copy data-source="heading">4. The chance to learn from mistakes can set employers apart</h3>
+<p data-copy data-source="paragraph"><strong>Professor Jie Gong</strong>, associate director of HKU CAMO, identified a dilemma for employers. Giving a beginner responsibility is one way to develop judgment. How much responsibility will a firm actually give when a mistake could put a client relationship at risk?</p>
+<p data-copy data-source="paragraph">For students comparing job offers, Gong suggested weighing “the opportunity to make mistakes early” alongside salary and promotion prospects. How soon will a new employer trust you with a difficult decision, and who will help you learn if you get it wrong?</p>
+<p class="recap-note" data-copy data-source="note"><em>Quotes have been lightly edited for clarity from a transcript of the session.</em></p></div></div></article>
+  </div>
+</main>
+
+<footer class="site-footer" lang="en">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="footer-brand" href="https://camo.hku.hk/"><img src="assets/camo-logo.png" width="1209" height="426" alt="HKU CAMO home"></a>
+      <section class="footer-contact"><h2>Contact Info</h2><p><a href="https://www.hku.hk/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s5-5.3 5-10a5 5 0 1 0-10 0c0 4.7 5 10 5 10Z"/><circle cx="10" cy="8" r="1.6"/></svg>The University of Hong Kong</a></p>
+        <p><a href="mailto:camo@hku.hk"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.6"/><path d="m3.3 6 6.7 5 6.7-5"/></svg>camo@hku.hk</a></p>
+      </section>
+      <section><h2>Social Media</h2><div class="social">
+        <a href="https://www.linkedin.com/company/hku-camo/" aria-label="LinkedIn">in</a>
+        <a href="https://x.com/hkucamo" aria-label="X">𝕏</a>
+      </div></section>
+    </div>
+    <nav class="footer-columns" aria-label="Footer navigation"><section><h2><a href="https://camo.hku.hk/about-us/">About Us</a></h2><ul class="menu-items"><li><a href="https://camo.hku.hk/people/">People</a></li>
+<li><a href="https://camo.hku.hk/contact/">Contact</a></li></ul></section><section><h2><a href="https://camo.hku.hk/research-labs/">Research Labs</a></h2><ul class="menu-items"><li><a href="https://camo.hku.hk/research-labs/research-labs-deloitte-hku-lab-for-organizational-transformation/">Deloitte–HKU Lab for Organizational Transformation</a></li>
+<li><a href="https://camo.hku.hk/research-labs/research-labs-lab-for-ai-agents-in-business-and-economics/">Lab for AI-Agents in Business and Economics</a></li>
+<li><a href="https://camo.hku.hk/research-labs/research-labs-ai-implementation-lab/">AI Implementation (AI²) Lab</a></li>
+<li><a href="https://camo.hku.hk/research-labs/research-labs-lab-for-the-future-of-work-and-well-being/">Lab for the Future of Work and Well-being</a></li>
+<li><a href="https://camo.hku.hk/research-labs/research-labs-the-human-artificial-intelligence-lab/">The Human-Artificial Intelligence Lab</a></li></ul></section><section><h2><a href="https://camo.hku.hk/camo-library/resources/">Resources</a></h2><ul class="menu-items"><li><a href="https://camo.hku.hk/camo-library/nano-cases/">Nano Cases</a></li>
+<li><a href="https://camo.hku.hk/camo-library/survey-reports/">Survey Reports</a></li>
+<li><a href="https://camo.hku.hk/camo-library/working-papers/">Working Papers</a></li>
+<li><a href="https://camo.hku.hk/MS-Paper/">Paper Map</a></li></ul></section><section><h2><a href="https://camo.hku.hk/camo-library/media/">Media</a></h2><ul class="menu-items"><li><a href="https://camo.hku.hk/camo-library/media/#publications">Publications</a></li>
+<li><a href="https://camo.hku.hk/events/">Events</a></li>
+<li><a href="https://camo.hku.hk/category/media-report/">Media Reports</a></li></ul></section><section><h2>Communities</h2><ul class="menu-items"><li><a href="https://www.hku.hk/">The University of Hong Kong</a></li>
+<li><a href="https://datascience.hku.hk/">HKU Institute of Data Science</a></li>
+<li><a href="https://www.hkubs.hku.hk/">HKU Business School</a><ul class="menu-items"><li><a href="https://www.orgecon.hku.hk/">The Org Econ Group at HKU</a></li>
+<li><a href="https://www.hkubs.hku.hk/research/academic-areas/">Management and Strategy Area, HKUBS</a></li>
+<li><a href="https://www.hkubs.hku.hk/research/academic-areas/">Economics Area, HKUBS</a></li></ul></li></ul></section></nav>
+    <p class="footer-copyright">Copyright © HKU Centre for AI, Management and Organization 2026. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
