@@ -3,8 +3,6 @@
 .recap .m-byline time::before{content:"";display:inline-block;height:14px;border-left:1px solid #ffffff60}
 .recap .m-heading h1{text-wrap:balance}
 .story{--bar:74px;--mast:calc(var(--camo-header-height) + 1px);--space:clamp(20px,2.6vw,32px)}
-.story .deck{padding-top:var(--space)}
-.story .m-context{font-style:italic;font-weight:450;color:var(--ink);margin:0 0 clamp(6px,1vw,12px);padding-block:14px;text-wrap:pretty}
 .ready .switchbar{position:sticky;top:var(--mast);z-index:6}
 .switchbar{background:white;border-bottom:1px solid var(--rule)}
 .sessions,.choices{display:flex;align-items:stretch;gap:12px}
@@ -53,7 +51,7 @@
 .portrait-link:is(:hover,:focus-visible) .name,.speaker:is(:hover,:focus-visible) .side-name{color:var(--red);text-decoration:underline;text-underline-offset:3px}
 .portrait-link:is(:hover,:focus-visible) .portrait-frame{outline:2px solid var(--red);outline-offset:3px}
 .recap .m-read{padding-block:clamp(30px,3vw,44px) 0}
-.recap .m-prose:not(.deck){grid-area:1 / 1}
+.recap .m-prose{grid-area:1 / 1}
 .roundtable .m-prose h3{margin-top:1.25em;font-size:clamp(28px,2.5vw,35px);text-wrap:pretty}
 .roundtable .m-prose h3:first-child{margin-top:0}
 .roundtable .m-prose h3::before{content:"";display:block;width:30px;height:2px;border-radius:2px;background:var(--red);margin-bottom:13px}
@@ -96,7 +94,7 @@
  .jump .long{padding-left:8px}
  .ready .guide{display:none}
  .recap .m-read{grid-template-columns:1fr;gap:0}
- .recap .m-prose:not(.deck){grid-column:1}
+ .recap .m-prose{grid-column:1}
  .recap .guide{grid-area:2/1;position:static;max-height:none}
  .panel-intro p{font-size:19px;margin-top:13px}
  .roundtable h2{font-size:clamp(30px,4vw,40px)}
@@ -123,7 +121,6 @@
  .recap .m-byline{display:grid;gap:2px}
  .roundtable h2{font-size:clamp(28px,7.3vw,34px)}
  .roundtable figcaption{font-size:12px}
- .recap .m-context{font-size:18px;line-height:1.48;margin-bottom:6px}
  .panel-intro p{font-size:18px}
  .sessions,.choices{gap:7px}
  .recap .jump,.recap .people-toggle{padding:8px;min-height:44px;border-radius:8px}
@@ -140,4 +137,10 @@
  .recap .m-read{display:block}
  .panel-lead,.lineup,figure{break-inside:avoid}
  .recap .m-prose{font-size:13pt}
+}
+
+/* Keep key phrases together in the longer second question. */
+.roundtable h2 .phrase{display:inline-block;max-width:100%}
+@media(min-width:841px){
+ #topic-1{font-size:clamp(30px,3.48vw,41px)}
 }
